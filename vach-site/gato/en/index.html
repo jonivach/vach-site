@@ -123,6 +123,10 @@ p{margin:0}
 .cell.seen,.cell.ray{background:var(--ray)}
 .cell.nofish{background-color:var(--tile);background-image:repeating-linear-gradient(135deg,transparent 0 7px,var(--line) 7px 9px);opacity:.75}
 .cell.coach{box-shadow:inset 0 0 0 3px var(--cat);animation:coach 1.3s ease-in-out infinite}
+.cell.coach::after{content:"";position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;border-radius:50%;background:var(--cat);opacity:0;animation:coachtap 1.3s ease-out infinite;pointer-events:none}
+@keyframes coachtap{0%{transform:scale(.3);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+.gameview.first #timer,.gameview.first #reward,.gameview.first .controls{visibility:hidden}
+.gameview.first .status{font-size:17px;font-weight:600}
 @keyframes coach{50%{box-shadow:inset 0 0 0 3px var(--cat),0 0 0 6px color-mix(in srgb,var(--cat) 25%,transparent)}}
 .cell .fish{width:72%}
 .cell .fish.in{animation:fdrop .42s cubic-bezier(.3,1.4,.5,1) both}
@@ -650,7 +654,7 @@ function installApp(){
     `<ol class="steps">${steps.map(t=>`<li>${t}</li>`).join("")}</ol><button class="btn primary" data-act="closeSheet">Done</button>`);
 }
 const showInstallCard=()=>!STANDALONE&&!TEST&&!save.installHint&&MOBILE&&!!save.won[3];
-const FEEDBACK_AT=[75,130],FEEDBACK_URL="https://ig.me/m/gatoencerrado.juego";
+const FEEDBACK_AT=[75],FEEDBACK_URL="https://ig.me/m/gatoencerrado.juego";
 function showFeedback(n){if(document.querySelector(".fbwrap"))return;const w=document.createElement("div");w.className="fbwrap";w.innerHTML=`<div class="fbcard" role="dialog" aria-modal="true" aria-labelledby="fbT"><svg width="64" height="64" style="color:var(--cat)"><use href="#cat"/></svg><span class="eyebrow">Level ${n}</span><h2 id="fbT">You made it so far!</h2><p>You’re one of the players who got furthest in Something Fishy. We’d love to hear what you think of the game.</p><button class="btn primary" data-act="feedback">Message us on Instagram</button><button class="linkbtn" data-act="hideFeedback">Not now</button></div>`;document.body.appendChild(w);requestAnimationFrame(()=>w.classList.add("on"));track("opinion-ve")}
 function showInstallModal(){if(document.querySelector(".fbwrap"))return;const w=document.createElement("div");w.className="fbwrap";w.innerHTML=`<div class="fbcard" role="dialog" aria-modal="true" aria-labelledby="inT"><img src="/gato/icon-192.png" width="72" height="72" alt="" style="border-radius:18px" onerror="this.remove()"><h2 id="inT">Get it as an app</h2><p>Open it with one tap from your home screen, keep your streak and get a nudge for each day’s challenge.</p><button class="btn primary" data-act="installFromModal">How to install</button><button class="linkbtn" data-act="hideInstallModal">Not now</button></div>`;document.body.appendChild(w);requestAnimationFrame(()=>w.classList.add("on"));track("instalar-tarjeta-5")}
 function showPushModal(){if(document.querySelector(".fbwrap"))return;const inst=pushNeedsInstall();if(inst){save.pushInstN=(save.pushInstN||0)+1;persist()}const w=document.createElement("div");w.className="fbwrap";
@@ -1068,14 +1072,14 @@ function startLevel(num){
 }
 /* niveles 1 y 2: en vez de cartel, guía sobre el tablero */
 const COACH={
-  one:c=>`This cat says there’s 1 fish looking ${DNAME[c.d]}. Tap that square to place it.`,
+  one:c=>`This cat sees 1 fish looking ${DNAME[c.d]}. Tap the pulsing square.`,
   zero:c=>`This cat says 0: there are no fish looking ${DNAME[c.d]}. Look for it in another square.`
 };
 function coach(key){
   save.seen[key]=1;persist();
   const c=G.cats.find(c=>key==="zero"?c.v===0:true);if(!c)return;
-  setTimeout(()=>{if(!G||G.done)return;showTag(key,true);setStatus(COACH[key](c),"info");
-    if(key==="one"){const j=c.r.find(j=>G.L.sol.includes(j));const el=$("c"+j);if(el)el.classList.add("coach")}},350);
+  setTimeout(()=>{if(!G||G.done)return;if(key!=="one")showTag(key,true);setStatus(COACH[key](c),"info");
+    if(key==="one"){const j=c.r.find(j=>G.L.sol.includes(j));const el=$("c"+j);if(el)el.classList.add("coach")}},key==="one"?120:350);
 }
 /* desafíos de días anteriores: se juegan sin ranking ni racha */
 function dayDate(i){return new Date(2026,9,29+i)}
@@ -1132,7 +1136,8 @@ function renderGameShell(){
   :`<div class="top"><button class="round" data-act="exitGame" aria-label="Leave level">${ico("back",18)}</button>
       <div class="grow stack" style="gap:1px"><span class="eyebrow">${STAGES[si].name}${L.boss?' · <b style="color:var(--bad)">Boss level</b>':""}</span><span style="font-size:20px;font-weight:700;letter-spacing:-.02em;white-space:nowrap">Level ${G.num}</span></div>
       <span class="pill" id="timer" style="position:relative" ${relaxOn()?"hidden":""}>0:00</span></div>`;
-  app.innerHTML=`<main class="view gameview${daily?" special":""}">${head}
+  const first=G.mode==="level"&&G.num===1&&!save.won[1];
+  app.innerHTML=`<main class="view gameview${daily?" special":""}${first?" first":""}">${head}
     <div class="supplyrow"><div class="fishrow${L.k>=7?" many many7":L.k>=5?" many":L.k===4?" mid4":""}" id="fishrow" role="img"></div>${liarPill}<span class="lives" id="lives"></span></div>
     ${L.ev?`<div class="midbar" id="midbar" aria-live="polite"></div>`:""}
     <div class="board-wrap"><div class="board" id="board" role="grid" aria-label="${L.n} by ${L.n} board"></div></div>
