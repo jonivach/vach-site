@@ -48,6 +48,8 @@ html, body {
   background: var(--black);
   color: var(--white);
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   overflow-x: hidden;
 }
 
@@ -475,6 +477,23 @@ nav {
   transition: background 0.2s, border-color 0.2s;
 }
 .flip-btn:hover { background: rgba(0,0,0,0.75); border-color: rgba(255,255,255,0.45); }
+
+/* Celular: textos más chicos sobre las fotos para que se vea la pieza */
+@media (max-width: 768px) {
+  .gallery-item .gallery-cap {
+    font-size: 0.6rem;
+    line-height: 1.2;
+    padding: 0.4rem 0.45rem;
+  }
+  .flip-btn {
+    top: 0.35rem;
+    right: 0.35rem;
+    gap: 0.2rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.02em;
+    padding: 0.18rem 0.42rem;
+  }
+}
 
 /* DIVIDER */
 hr {
