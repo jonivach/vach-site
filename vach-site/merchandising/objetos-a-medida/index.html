@@ -124,9 +124,9 @@
         <button class="flip-btn" type="button" aria-label="Ver otra foto de esta pieza" onclick="flipItem(event, this)">⟳ otra foto</button>
         <span class="gallery-cap">Anillo cromado · AXE</span>
       </div>
-      <div class="gallery-item gallery-flip" data-front="/merchandising/gallery/objmedida-redlink-strap-1.webp" data-front-alt="Strap para celular personalizado Red Link con colgante de marca, en uso" data-back="/merchandising/gallery/objmedida-redlink-strap-2.webp" data-back-alt="Straps para celular Red Link con colgantes de marca y adaptadores">
+      <div class="gallery-item gallery-multi" data-photos="/merchandising/gallery/objmedida-redlink-strap-1.webp|/merchandising/gallery/objmedida-redlink-strap-2.webp|/merchandising/gallery/objmedida-redlink-strap-3.webp">
         <img src="/merchandising/gallery/objmedida-redlink-strap-1.webp" alt="Strap para celular personalizado Red Link con colgante de marca, en uso" loading="lazy">
-        <button class="flip-btn" type="button" aria-label="Ver la otra foto de esta pieza" onclick="flipItem(event, this)">⟳ otra foto</button>
+        <button class="flip-btn" type="button" aria-label="Ver más fotos de esta pieza" onclick="nextPhoto(event, this)">+ fotos <span class="multi-count">1/3</span></button>
         <span class="gallery-cap">Strap para celular · Red Link</span>
       </div>
       <div class="gallery-item gallery-flip" data-front="/merchandising/gallery/objmedida-maybelline-espejos.webp" data-front-alt="Espejos de bolsillo personalizados Maybelline New York" data-back="/merchandising/gallery/objmedida-maybelline-funda.webp" data-back-alt="Funda de celular personalizada Maybelline New York con espejo">
@@ -267,7 +267,7 @@
     var el = _lbImgs[idx];
     var item = el.closest ? el.closest('.gallery-item') : null;
     var flipBtn = document.getElementById('lightbox-flip');
-    if (item && item.classList.contains('gallery-flip')) {
+    if (item && (item.classList.contains('gallery-flip') || item.classList.contains('gallery-multi'))) {
       currentFlipItem = item; flipBtn.classList.add('visible');
     } else {
       currentFlipItem = null; flipBtn.classList.remove('visible');
@@ -308,7 +308,7 @@
       var el = _lbImgs[_lbIdx];
       var item = el.closest ? el.closest('.gallery-item') : null;
       var flipBtn = document.getElementById('lightbox-flip');
-      if (item && item.classList.contains('gallery-flip')) {
+      if (item && (item.classList.contains('gallery-flip') || item.classList.contains('gallery-multi'))) {
         currentFlipItem = item; flipBtn.classList.add('visible');
       } else {
         currentFlipItem = null; flipBtn.classList.remove('visible');
@@ -328,8 +328,23 @@
     e.stopPropagation();
     swapFace(btn.closest('.gallery-flip'));
   }
+  function nextPhoto(e, btn) {
+    e.stopPropagation();
+    swapFace(btn.closest('.gallery-multi'));
+  }
   function swapFace(item) {
     var img = item.querySelector('img');
+    if (item.dataset.photos) {
+      var photos = item.dataset.photos.split('|');
+      var n = (photos.indexOf(img.getAttribute('src')) + 1) % photos.length;
+      img.setAttribute('src', photos[n]);
+      var c = item.querySelector('.multi-count');
+      if (c) c.textContent = (n + 1) + '/' + photos.length;
+      if (currentFlipItem === item && document.getElementById('lightbox').classList.contains('active')) {
+        _lbSetImage(document.getElementById('lightbox-img'), img.src, img.alt);
+      }
+      return;
+    }
     var showingFront = img.getAttribute('src') === item.dataset.front;
     if (showingFront) {
       img.setAttribute('src', item.dataset.back);
