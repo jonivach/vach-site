@@ -112,8 +112,8 @@
   <div class="subcat-block">
     <div class="subcat-title">Accesorios tech y de uso diario</div>
     <div class="gallery subcat-gallery">
-      <div class="gallery-item gallery-multi" data-photos="/merchandising/gallery/objmedida-redlink-strap-3.webp|/merchandising/gallery/objmedida-redlink-strap-1.webp|/merchandising/gallery/objmedida-redlink-strap-2.webp">
-        <img src="/merchandising/gallery/objmedida-redlink-strap-3.webp" alt="Straps para celular personalizados Red Link con colgantes de marca y adaptadores" loading="lazy">
+      <div class="gallery-item gallery-multi" data-photos="/merchandising/gallery/objmedida-redlink-strap-3.webp|/merchandising/gallery/objmedida-redlink-strap-1.webp|/merchandising/gallery/objmedida-redlink-strap-2.webp" data-pos="35%|50%|50%">
+        <img src="/merchandising/gallery/objmedida-redlink-strap-3.webp" style="object-position:50% 35%" alt="Straps para celular personalizados Red Link con colgantes de marca y adaptadores" loading="lazy">
         <button class="flip-btn" type="button" aria-label="Ver más fotos de esta pieza" onclick="nextPhoto(event, this)">+ fotos <span class="multi-count">1/3</span></button>
         <span class="gallery-cap">Strap para celular · Red Link</span>
       </div>
@@ -124,7 +124,7 @@
         <span class="gallery-cap">Anillo cromado · AXE</span>
       </div>
       <div class="gallery-item gallery-flip" data-front="/merchandising/gallery/objmedida-adidas-estuche-cerrado.webp" data-front-alt="Estuche personalizado Adidas cerrado, con logo en relieve" data-back="/merchandising/gallery/objmedida-adidas-estuche-abierto.webp" data-back-alt="Estuche personalizado Adidas abierto, mostrando el interior con protectores">
-        <img src="/merchandising/gallery/objmedida-adidas-estuche-cerrado.webp" alt="Estuche personalizado Adidas cerrado, con logo en relieve" loading="lazy">
+        <img src="/merchandising/gallery/objmedida-adidas-estuche-cerrado.webp" style="object-position:50% 83%;scale:1.12;transform-origin:50% 50%" alt="Estuche personalizado Adidas cerrado, con logo en relieve" loading="lazy">
         <button class="flip-btn" type="button" aria-label="Ver la otra cara de esta pieza" onclick="flipItem(event, this)">⟳ otra cara</button>
         <span class="gallery-cap"><span class="cap-desktop">Estuche con imanes para dorsales · Adidas</span><span class="cap-mobile">Estuche con imanes · Adidas</span></span>
       </div>
@@ -135,7 +135,7 @@
       </div>
       <div class="gallery-item"><img src="/merchandising/gallery/objmedida-avon-espejo.webp" alt="Espejo de bolsillo personalizado Avon con funda" loading="lazy"><span class="gallery-cap">Espejo de bolsillo · Avon</span></div>
       <div class="gallery-item"><img src="/merchandising/gallery/objmedida-loreal-espejo.webp" style="scale:1.3;transform-origin:52% 43%" alt="Espejo selfie personalizado L&#39;Oréal Paris Elvive" loading="lazy"><span class="gallery-cap">Espejo selfie · L'Oréal</span></div>
-      <div class="gallery-item"><img src="/merchandising/gallery/objmedida-riu-soporte.webp" alt="Soporte de celular grabado en madera RIU Hotels &amp; Resorts" loading="lazy"><span class="gallery-cap">Soporte de celular · RIU</span></div>
+      <div class="gallery-item"><img src="/merchandising/gallery/objmedida-riu-soporte.webp" style="object-position:50% 63%;scale:1.18;transform-origin:14% 50%" alt="Soporte de celular grabado en madera RIU Hotels &amp; Resorts" loading="lazy"><span class="gallery-cap">Soporte de celular · RIU</span></div>
       <div class="gallery-item"><img src="/merchandising/gallery/objmedida-hellmanns-funda.webp" style="object-position:50% 67%" alt="Funda de celular plegable personalizada Hellmann's" loading="lazy"><span class="gallery-cap">Funda plegable · Hellmann's</span></div>
       <div class="gallery-item"><img src="/merchandising/gallery/objmedida-kay-soportes.webp" alt="Soportes de micrófono personalizados Kay" loading="lazy"><span class="gallery-cap">Soportes de micrófono · Kay</span></div>
       <div class="gallery-item"><img src="/merchandising/gallery/objmedida-pedidosya-soportes.webp" alt="Soportes de micrófono personalizados con isotipo PedidosYa" loading="lazy"><span class="gallery-cap">Soportes de micrófono · PedidosYa</span></div>
@@ -160,7 +160,7 @@
       <div class="gallery-item"><img src="/merchandising/gallery/objmedida-ledesma-clip.webp" alt="Clips personalizados Ledesma" loading="lazy"><span class="gallery-cap">Clip · Ledesma</span></div>
       <div class="gallery-item"><img src="/merchandising/gallery/objmedida-ledesma-clicker.webp" alt="Clickers personalizados Ledesma" loading="lazy"><span class="gallery-cap">Clicker · Ledesma</span></div>
       <div class="gallery-item"><img src="/merchandising/gallery/objmedida-lapaulina-imanes.webp" alt="Imanes personalizados La Paulina con forma de producto" loading="lazy"><span class="gallery-cap">Imanes · La Paulina</span></div>
-      <div class="gallery-item"><img src="/merchandising/gallery/iman-dove.webp" alt="Imán acrílico personalizado con la paloma de Dove" loading="lazy"><span class="gallery-cap">Imán · Dove</span></div>
+      <div class="gallery-item"><img src="/merchandising/gallery/iman-dove.webp" style="object-position:50% 53%;scale:1.50;transform-origin:47% 50%" alt="Imán acrílico personalizado con la paloma de Dove" loading="lazy"><span class="gallery-cap">Imán · Dove</span></div>
     </div>
   </div>
 
@@ -337,6 +337,7 @@
       var photos = item.dataset.photos.split('|');
       var n = (photos.indexOf(img.getAttribute('src')) + 1) % photos.length;
       img.setAttribute('src', photos[n]);
+      if (item.dataset.pos) img.style.objectPosition = '50% ' + item.dataset.pos.split('|')[n];
       var c = item.querySelector('.multi-count');
       if (c) c.textContent = (n + 1) + '/' + photos.length;
       if (currentFlipItem === item && document.getElementById('lightbox').classList.contains('active')) {
