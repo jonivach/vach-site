@@ -102,6 +102,18 @@
       padding: 0;
     }
 
+    .marquee-note {
+      text-align: center;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.32);
+      margin: 0.9rem 1.5rem 0;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.9s forwards;
+      position: relative;
+      z-index: 2;
+    }
+
     /* subtle grid overlay */
     .grid-overlay {
       position: fixed;
@@ -423,8 +435,11 @@
     <p>Transformamos ideas en experiencias únicas.</p>
   </div>
 
+  <div class="marquee-block">
   <div class="marquee-wrap">
     <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+  <p class="marquee-note">Marcas para las que producimos vía agencias.</p>
   </div>
 
   <nav class="services">
