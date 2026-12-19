@@ -338,6 +338,12 @@
     .foot-social a { color: var(--lgray); text-decoration: none; transition: color .2s; }
     .foot-social a:hover { color: var(--white); }
 
+    /* pantallas bajas (celular horizontal, ventanas chicas): permitir scroll */
+    @media (max-height: 700px) {
+      html, body { overflow: auto; }
+      .layout { height: auto; min-height: 100vh; gap: 2rem; }
+    }
+
     /* responsive */
     @media (max-width: 768px) {
       html, body { overflow: auto; }
